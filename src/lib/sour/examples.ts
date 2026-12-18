@@ -1,4 +1,5 @@
-export type Example = { id: string; label: string; text: string };
+/** `number` : numéro affiché à part (dir="ltr"), séparé du texte de la question. */
+export type Example = { id: string; label: string; text: string; number?: string };
 export type ExampleGroup = { id: string; label: string; examples: Example[] };
 
 const DARIJA = [
@@ -31,7 +32,7 @@ export const EXAMPLE_GROUPS: ExampleGroup[] = [
     label: "Questions bancaires en darija",
     examples: DARIJA.map((text, i) => {
       const n = String(i + 1).padStart(2, "0");
-      return { id: `darija-${n}`, label: `${n}. ${text}`, text };
+      return { id: `darija-${n}`, label: text, text, number: `${n}.` };
     }),
   },
   {

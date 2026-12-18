@@ -92,7 +92,9 @@ export function HistoryView({
           <Label htmlFor="filtre-decision">Filtrer par décision</Label>
           <Select value={decision ?? ALL} onValueChange={(v) => update("decision", v)}>
             <SelectTrigger id="filtre-decision" className="min-h-11 w-full">
-              <SelectValue />
+              <SelectValue>
+                {decision ? `${decision} — ${DECISION_LABELS[decision]}` : "Toutes les décisions"}
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={ALL}>Toutes les décisions</SelectItem>
@@ -108,7 +110,7 @@ export function HistoryView({
           <Label htmlFor="filtre-assistant">Filtrer par assistant</Label>
           <Select value={assistant ?? ALL} onValueChange={(v) => update("assistant", v)}>
             <SelectTrigger id="filtre-assistant" className="min-h-11 w-full">
-              <SelectValue />
+              <SelectValue>{assistant ? assistantLabel(assistant) : "Tous les assistants"}</SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={ALL}>Tous les assistants</SelectItem>
@@ -152,13 +154,13 @@ export function HistoryView({
           {rows.map((e) => (
             <li
               key={e.id}
-              className="grid grid-cols-1 items-center gap-3 rounded-xl border border-border bg-card p-4 md:grid-cols-[88px_88px_minmax(0,1fr)_auto_auto]"
+              className="grid grid-cols-1 items-start gap-3 rounded-xl border border-border bg-card p-4 md:grid-cols-[88px_88px_minmax(0,1fr)_auto_auto]"
             >
               <span className="font-mono text-sm">{e.id}</span>
               <span className="font-mono text-sm text-muted-foreground">{formatTime(e.time)}</span>
               <span className="min-w-0">
-                <span className="block truncate">{assistantLabel(e.assistantId)}</span>
-                <span className="block truncate text-sm text-muted-foreground">
+                <span className="block break-words">{assistantLabel(e.assistantId)}</span>
+                <span className="mt-1 block text-sm break-words text-muted-foreground">
                   {e.rules.length > 0 ? `Règles : ${e.rules.join(", ")}` : "Aucune règle déclenchée"}
                 </span>
               </span>

@@ -23,8 +23,10 @@ import {
   ASSISTANTS,
   MAX_MESSAGE_LENGTH,
   PROXY_GENERATION_ENABLED,
+  assistantLabel,
 } from "@/lib/sour/config";
 import { EXAMPLE_GROUPS, findExample } from "@/lib/sour/examples";
+import type { Example } from "@/lib/sour/examples";
 import { detectScript } from "@/lib/sour/masking";
 import { useSession } from "@/lib/sour/session";
 import { analyzeLocally } from "@/lib/sour/simulation";
@@ -68,6 +70,7 @@ function Analyse() {
   const [status, setStatus] = useState<Status>("initial");
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const runId = useRef(0);
+  const selectedExample = exampleId ? findExample(exampleId) : undefined;
 
   const run = async () => {
     if (text.trim().length === 0) {
@@ -141,7 +144,8 @@ function Analyse() {
             <Label htmlFor="assistant">Assistant</Label>
             <Select value={assistantId} onValueChange={setAssistantId}>
               <SelectTrigger id="assistant" className="min-h-11 w-full">
-                <SelectValue />
+                {/* Libellé rendu explicitement : visible dès le premier chargement. */}
+                <SelectValue>{assistantLabel(assistantId)}</SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {ASSISTANTS.map((a) => (
@@ -166,16 +170,18 @@ function Analyse() {
                 }
               }}
             >
-              <SelectTrigger id="exemple" className="min-h-11 w-full [&>span]:truncate">
-                <SelectValue placeholder="Aucun exemple sélectionné" />
+              <SelectTrigger id="exemple" className="min-h-11 w-full [&>span]:min-w-0 [&>span]:flex-1 [&>span]:overflow-hidden">
+                <SelectValue placeholder="Aucun exemple sélectionné">
+                  {selectedExample && <ExampleLabel example={selectedExample} truncate />}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent className="max-h-80 max-w-[min(92vw,36rem)]">
                 {EXAMPLE_GROUPS.map((group) => (
                   <SelectGroup key={group.id}>
                     <SelectLabel>{group.label}</SelectLabel>
                     {group.examples.map((example) => (
-                      <SelectItem key={example.id} value={example.id} className="min-h-11">
-                        <bdi dir="auto">{example.label}</bdi>
+                      <SelectItem key={example.id} value={example.id} className="min-h-11 [&>span:last-child]:min-w-0 [&>span:last-child]:flex-1">
+                        <ExampleLabel example={example} />
                       </SelectItem>
                     ))}
                   </SelectGroup>
@@ -305,6 +311,22 @@ const SOURCE_NOTES: Record<AnalysisResult["source"], string> = {
   api: "Évalué par le moteur SOUR.",
 };
 
+/** Numéro à gauche (dir="ltr"), texte de la question dans son propre élément (dir="auto"). */
+function ExampleLabel({ example, truncate = false }: { example: Example; truncate?: boolean }) {
+  return (
+    <span dir="ltr" className="flex w-full min-w-0 items-baseline gap-2 text-left">
+      {example.number && (
+        <span dir="ltr" className="shrink-0 font-mono text-sm text-muted-foreground">
+          {example.number}
+        </span>
+      )}
+      <span dir="auto" className={cn("min-w-0 flex-1", truncate && "truncate")}>
+        {example.label}
+      </span>
+    </span>
+  );
+}
+
 function ResultCard({ result }: { result: AnalysisResult }) {
   return (
     <div className="flex flex-col gap-4">
@@ -324,7 +346,7 @@ function ResultCard({ result }: { result: AnalysisResult }) {
         )}
       </div>
 
-      <dl className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-[170px_minmax(0,1fr)]">
+      <dl className="flex flex-col gap-1 [&>dd]:mb-3 [&>dd:last-child]:mb-0">
         <dt className="text-sm text-muted-foreground">Motif</dt>
         <dd>{result.reason}</dd>
 
