@@ -1,23 +1,55 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { IntroVideo } from "@/components/sour/intro-video";
+import { SessionCounters } from "@/components/sour/session-counters";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Accueil — Console SOUR" },
+      {
+        name: "description",
+        content:
+          "Accueil de la console SOUR : contrôle des messages adressés aux assistants IA d'une agence.",
+      },
+      { property: "og:title", content: "Accueil — Console SOUR" },
+      {
+        property: "og:description",
+        content:
+          "Accueil de la console SOUR : contrôle des messages adressés aux assistants IA d'une agence.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="flex flex-col gap-6">
+      <section className="rounded-xl bg-navy p-6 text-navy-foreground">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-title">Console SOUR</h1>
+            <p className="mt-1 max-w-prose text-navy-muted">
+              Chaque message est contrôlé avant d'atteindre le modèle de langage.
+            </p>
+          </div>
+          <Link
+            to="/analyse"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-brand-cyan px-6 text-base font-semibold text-brand-cyan-foreground transition-opacity hover:opacity-90 focus-visible:outline-navy-foreground"
+          >
+            Ouvrir la console
+          </Link>
+        </div>
+        <IntroVideo />
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-subtitle">Tableau de bord de la session</h2>
+        <SessionCounters />
+      </section>
     </div>
   );
 }

@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (SOUR console)
+
+- UI copy is French; `<html>` stays `dir="ltr"`; any element showing a user message uses `dir="auto"`. Why: Arabic messages must not flip the interface.
+- Analysis goes through one of two adapters chosen by `ACTIVE_ADAPTER` in `src/lib/sour/config.ts`: local simulation (`src/lib/sour/simulation.ts`) or the SOUR API server function (`src/lib/sour-api.functions.ts`). Never fall back from the API to the simulation on error. Why: simulated results must never pass as real ones.
+- The SOUR API URL and key are server-only env vars (`SOUR_API_URL`, `SOUR_API_KEY`); no invented URL, schema or key. Why: the real contract is not yet provided.
+- Message text is never logged or written to localStorage, sessionStorage, IndexedDB, cookies or the URL; session history lives in React state (`src/lib/sour/session.tsx`) and holds metadata only. Why: privacy requirement.
+- Decision colours come from the `allow`/`warn`/`block` tokens in `src/styles.css` and always appear with the word and score (`DecisionBadge`). Why: colour alone must never carry a result.
+- Logos are the supplied files via `src/assets/*.asset.json`; never redraw or recolour them. Missing media gets a named slot (`src/lib/sour/media.ts`).
