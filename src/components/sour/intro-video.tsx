@@ -105,15 +105,6 @@ export function IntroVideo() {
         </Button>
       </div>
 
-      {(!INTRO_VIDEO_URL || !INTRO_POSTER_URL) && (
-        <p className="mx-auto mt-4 max-w-3xl rounded-lg border border-dashed border-navy-muted p-3 text-sm text-navy-muted">
-          Emplacements en attente — fichiers non fournis :{" "}
-          {!INTRO_VIDEO_URL && <span className="font-mono text-navy-foreground">SOUR_Web.mp4</span>}
-          {!INTRO_VIDEO_URL && !INTRO_POSTER_URL && " et "}
-          {!INTRO_POSTER_URL && <span className="font-mono text-navy-foreground">SOUR_Poster.jpg</span>}.
-          Le logo est affiché à la place ; « Passer » et « Rejouer » s'activeront avec la vidéo.
-        </p>
-      )}
     </div>
   );
 }

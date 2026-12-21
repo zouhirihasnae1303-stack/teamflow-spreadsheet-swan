@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import logoClair from "@/assets/SOUR_Logo_Couleur_FondClair.png.asset.json";
 import logoMarine from "@/assets/SOUR_Logo_Couleur_FondMarine.png.asset.json";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
-import { ACTIVE_ADAPTER, ADAPTER_LABELS } from "@/lib/sour/config";
+import { ACTIVE_ADAPTER } from "@/lib/sour/config";
 
 const NAV = [
   { to: "/", label: "Accueil", icon: House },
@@ -46,13 +46,6 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         <img src={logoMarine.url} alt="SOUR" width={144} height={33} className="h-auto w-36" />
       </Link>
       <NavLinks {...(onNavigate ? { onNavigate } : {})} />
-      <p className="mt-auto text-sm text-navy-muted">
-        Adaptateur actif
-        <br />
-        <span className="font-mono text-navy-foreground">{ADAPTER_LABELS[ACTIVE_ADAPTER]}</span>
-        <br />
-        <span className="font-mono">API SOUR : {ACTIVE_ADAPTER === "api" ? "activée" : "désactivée"}</span>
-      </p>
     </div>
   );
 }
@@ -101,9 +94,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link to="/" aria-label="SOUR — Accueil" className="block rounded-sm p-1.5">
             <img src={logoClair.url} alt="SOUR" width={104} height={24} className="h-auto w-[104px]" />
           </Link>
-          <span className="ml-auto truncate font-mono text-xs text-muted-foreground">
-            {ADAPTER_LABELS[ACTIVE_ADAPTER]}
-          </span>
         </header>
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetContent side="left" className="w-64 border-0 bg-navy p-0 text-navy-foreground">

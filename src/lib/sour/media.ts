@@ -1,8 +1,6 @@
 /**
- * Emplacements de l'animation d'accueil.
- * Fichiers attendus : SOUR_Web.mp4 (5 s, 1280 × 720, sans audio) et SOUR_Poster.jpg.
- * Ils n'ont pas été fournis : laisser null affiche un emplacement nommé à l'accueil.
- * Une fois les fichiers ajoutés, renseigner ici leurs adresses.
+ * Animation d'accueil (5 s, 1280 × 720, sans audio) et image de repli.
+ * Fichiers placés dans public/ : servis à la racine du site.
  */
-export const INTRO_VIDEO_URL: string | null = null;
-export const INTRO_POSTER_URL: string | null = null;
+export const INTRO_VIDEO_URL: string | null = "/SOUR_Web.mp4";
+export const INTRO_POSTER_URL: string | null = "/SOUR_Poster.jpg";

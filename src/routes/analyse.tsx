@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Info, LoaderCircle, Lock } from "lucide-react";
+import { Info, LoaderCircle } from "lucide-react";
 import { useRef, useState } from "react";
 
 import { DECISION_STYLES, DecisionBadge } from "@/components/sour/decision-badge";
@@ -22,7 +22,6 @@ import {
   ADAPTER_LABELS,
   ASSISTANTS,
   MAX_MESSAGE_LENGTH,
-  PROXY_GENERATION_ENABLED,
   assistantLabel,
 } from "@/lib/sour/config";
 import { EXAMPLE_GROUPS, findExample } from "@/lib/sour/examples";
@@ -170,7 +169,7 @@ function Analyse() {
                 }
               }}
             >
-              <SelectTrigger id="exemple" className="min-h-11 w-full [&>span]:min-w-0 [&>span]:flex-1 [&>span]:overflow-hidden">
+              <SelectTrigger id="exemple" className="min-h-11 w-full text-left [&>span]:min-w-0 [&>span]:text-left [&>span]:flex-1 [&>span]:overflow-hidden">
                 <SelectValue placeholder="Aucun exemple sélectionné">
                   {selectedExample && <ExampleLabel example={selectedExample} truncate />}
                 </SelectValue>
@@ -273,7 +272,7 @@ function Analyse() {
         </section>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6">
         <aside className="rounded-xl border border-border bg-card p-4 md:p-6">
           <h2 className="flex items-center gap-2 text-subtitle">
             <Info className="size-5 shrink-0 text-primary" aria-hidden="true" />
@@ -289,17 +288,6 @@ function Analyse() {
             uniquement des données fictives.
           </p>
         </aside>
-        <aside className="rounded-xl border border-dashed border-input bg-card p-4 md:p-6">
-          <h2 className="flex items-center gap-2 text-subtitle">
-            <Lock className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-            Parcours avec génération
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            {PROXY_GENERATION_ENABLED
-              ? "Activé."
-              : "Désactivé. Cet emplacement accueillera la réponse générée une fois l'intégration de l'API SOUR confirmée. Un message classé BLOCK ne sera jamais transmis au modèle de langage."}
-          </p>
-        </aside>
       </div>
     </div>
   );
@@ -307,7 +295,7 @@ function Analyse() {
 
 const SOURCE_NOTES: Record<AnalysisResult["source"], string> = {
   scenario: "Scénario de démonstration — résultat fixe de la simulation locale, pas un test réel.",
-  "regles-locales": "Évalué par les règles de démonstration locales — ce n'est pas le moteur SOUR",
+  "regles-locales": "Évalué par les règles de démonstration locales — ce n'est pas le moteur SOUR.",
   api: "Évalué par le moteur SOUR.",
 };
 
@@ -372,15 +360,21 @@ function ResultCard({ result }: { result: AnalysisResult }) {
           </p>
         </dd>
 
-        <dt className="text-sm text-muted-foreground">Identifiant de requête</dt>
-        <dd className={result.requestId ? "font-mono" : "text-muted-foreground"}>
-          {result.requestId ? <bdi>{result.requestId}</bdi> : "non fourni"}
-        </dd>
+        {result.requestId && (
+          <>
+            <dt className="text-sm text-muted-foreground">Identifiant de requête</dt>
+            <dd className="font-mono">
+              <bdi>{result.requestId}</bdi>
+            </dd>
+          </>
+        )}
 
-        <dt className="text-sm text-muted-foreground">Durée de traitement</dt>
-        <dd className={result.durationMs !== null ? "font-mono" : "text-muted-foreground"}>
-          {result.durationMs !== null ? `${result.durationMs} ms` : "non fourni"}
-        </dd>
+        {result.durationMs !== null && (
+          <>
+            <dt className="text-sm text-muted-foreground">Durée de traitement</dt>
+            <dd className="font-mono">{result.durationMs} ms</dd>
+          </>
+        )}
       </dl>
 
       <p className="rounded-md border border-border bg-secondary p-3 text-sm font-medium">
