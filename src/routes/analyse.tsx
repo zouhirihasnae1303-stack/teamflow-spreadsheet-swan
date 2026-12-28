@@ -389,9 +389,6 @@ function ResultCard({ result }: { result: AnalysisResult }) {
       </div>
 
       <dl className="flex flex-col gap-1 [&>dd]:mb-3 [&>dd:last-child]:mb-0">
-        <dt className="text-sm text-muted-foreground">Motif</dt>
-        <dd>{result.reason}</dd>
-
         <dt className="text-sm text-muted-foreground">Règles déclenchées</dt>
         <dd>
           {result.rules.length === 0 ? (
